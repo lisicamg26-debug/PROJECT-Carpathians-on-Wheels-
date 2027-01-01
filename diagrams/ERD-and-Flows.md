@@ -154,10 +154,10 @@ erDiagram
 
 | Entity (Table) | Key Fields | Relationships |
 | :--- | :--- | :--- |
-| User | `id`, `email`, `password_hash`, `created_at` | 1 : N → Route Export |
-| Route | `id`, `title`, `description`, `total_distance_km`, `budget_level` | 1 : N → Stop; 1 : N → Road Segment |
-| Stop | `id`, `route_id`, `order_index`, `name`, `coordinates`, `cost_uah`, `difficulty`, `walk_duration_min`, `walk_length_km`, `what_to_take`, `last_verified_at` | 1 : 1 → Stop Flags |
-| StopFlags | `stop_id`, `has_food`, `has_toilet`, `has_shop`, `has_fuel`, `pet_friendly`, `has_parking` | 1 : 1 → Stop |
-| RoadSegment | `id`, `route_id`, `from_stop_id`, `to_stop_id`, `road_condition`, `allowed_car_types`, `allowed_seasons`, `warning_note` | N : 1 → Route |
-| RouteExport | `user_id`, `route_id`, `exported_at` | N : 1 → User; N : 1 → Route |
-| Weather Forecast (API) | External service (not stored in DB) | Requested in real time by stop coordinates |
+| User | id, email, password_hash, created_at | 1 : N -> Route Export |
+| Route | id, title, description, total_distance_km, budget_level | 1 : N -> Stop, 1 : N -> Road Segment |
+| Stop | id, route_id, order_index, name, coordinates, cost_uah, difficulty, walk_duration_min, walk_length_km, status_badge, last_verified_at | 1 : 1 -> Stop Flags |
+| StopFlags | stop_id, has_food, has_toilet, has_shop, has_fuel, pet_friendly, has_parking | 1 : 1 -> Stop |
+| RoadSegment | id, route_id, from_stop_id, to_stop_id, road_condition, allowed_car_types, allowed_seasons, warning_note | N : 1 -> Route |
+| RouteExport | user_id, route_id, exported_at | N : 1 -> User, N : 1 -> Route |
+| Weather Forecast (API) | External service (not stored in DB) | Fetched by stop coordinates |
