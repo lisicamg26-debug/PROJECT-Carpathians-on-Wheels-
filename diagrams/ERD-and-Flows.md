@@ -70,7 +70,7 @@ Pools / Swimlanes:
 - Project Author (Natalia / PO)
 
 ### Flowchart (Mermaid)
-```mermeid
+```mermaid
 flowchart TD
     A([Start: Weekly Check or User Alert]) --> B[System monitors road & location sources]
     B --> C{Issue or change detected?}
