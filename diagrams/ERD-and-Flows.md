@@ -38,7 +38,8 @@ Pools / Swimlanes:
 
 ### Flowchart (Mermaid)
 
-```flowchart TD
+``` mermaid
+flowchart TD
     A([Start: Opens website]) --> B[Public route teaser]
     B --> C{Authenticated?}
     C -- No --> D[Sign up / Log in: e-mail + password]
