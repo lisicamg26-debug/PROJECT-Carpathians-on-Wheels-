@@ -83,7 +83,6 @@ flowchart TD
     H --> J[Publish updated route card]
     I --> J
     J --> K([End: Route data up to date])
-
 ```
 
 ## 3. Conceptual ERD (Data Model)
