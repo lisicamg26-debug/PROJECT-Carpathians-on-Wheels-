@@ -69,17 +69,29 @@ Pools / Swimlanes:
 - Project Author (Natalia / PO)
 
 ### Flowchart (Mermaid)
+flowchart TD
+    A([Start: Opens website]) --> B[Public route teaser]
+    B --> C{Authenticated?}
+    C -- No --> D[Sign up / Log in: e-mail + password]
+    D --> E[My Selection screen: car, group, budget]
+    C -- Yes --> E
+    E --> F[Process route & passability]
+    F --> G{Fits budget?}
+    G -- No --> H[Warning + highlight affordable stops]
+    G -- Yes --> I[Full stop list with prices]
+    H --> J[Weather API request]
+    I --> J
+    J --> K{Weather API available?}
+    K -- No --> L[Fallback: forecast temporarily unavailable]
+    K -- Yes --> M[Forecast + 'not recommended to drive' warning]
+    L --> N[View location card]
+    M --> N
+    N --> O{Next action?}
+    O -- Navigation --> P[Open navigator with coordinates]
+    O -- Offline --> Q[Download PDF/GPX guide]
+    P --> R([End: Ready for trip])
+    Q --> R
 
-`mermaid flowchart TD
-    S([Start: >90 days since last_verified_at OR change alert]) --> T[System adds 'Needs re-verification' badge]
-    T --> U[Author physically checks location: road, parking, prices, facilities, photos]
-    U --> V{Location open / accessible?}
-    V -- No --> W[Update warning_note or hide stop]
-    V -- Yes --> X[Update description, prices, flags, and fresh photos]
-    W --> Y[Click 'Save & Confirm']
-    X --> Y
-    Y --> Z[System updates last_verified_at and removes badge]
-    Z --> END([End: Card is up to date])
 
 ---
 
