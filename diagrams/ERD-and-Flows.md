@@ -70,31 +70,22 @@ Pools / Swimlanes:
 - Project Author (Natalia / PO)
 
 ### Flowchart (Mermaid)
+``` mermeid
 flowchart TD
-    A([Start: Opens website]) --> B[Public route teaser]
-    B --> C{Authenticated?}
-    C -- No --> D[Sign up / Log in: e-mail + password]
-    D --> E[My Selection screen: car, group, budget]
-    C -- Yes --> E
-    E --> F[Process route & passability]
-    F --> G{Fits budget?}
-    G -- No --> H[Warning + highlight affordable stops]
-    G -- Yes --> I[Full stop list with prices]
-    H --> J[Weather API request]
+    A([Start: Weekly Check or User Alert]) --> B[System monitors road & location sources]
+    B --> C{Issue or change detected?}
+    C -- No --> D([End: No update needed])
+    C -- Yes --> E[Notify Project Author]
+    E --> F[Author verifies actual road/stop status]
+    F --> G{Still accessible?}
+    G -- Yes --> H[Update description & photos]
+    G -- No --> I[Mark location / segment as Closed or Caution]
+    H --> J[Publish updated route card]
     I --> J
-    J --> K{Weather API available?}
-    K -- No --> L[Fallback: forecast temporarily unavailable]
-    K -- Yes --> M[Forecast + 'not recommended to drive' warning]
-    L --> N[View location card]
-    M --> N
-    N --> O{Next action?}
-    O -- Navigation --> P[Open navigator with coordinates]
-    O -- Offline --> Q[Download PDF/GPX guide]
-    P --> R([End: Ready for trip])
-    Q --> R
+    J --> K([End: Route data up to date])
 
 
----
+```
 
 ## 3. Conceptual ERD (Data Model)
 
