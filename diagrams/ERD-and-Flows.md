@@ -95,7 +95,7 @@ erDiagram
     ROUTE ||--|{ STOP : contains
     ROUTE ||--|{ ROAD_SEGMENT : includes
     ROUTE ||--o{ ROUTE_EXPORT : exported_as
-    STOP -- STOP_FLAGS : has
+    STOP ||--o{ STOP_FLAG : has
 
     USER {
         uuid id PK
@@ -110,7 +110,7 @@ erDiagram
         float total_distance_km
         string budget_level
     }
-    STOP {
+   STOP {
         uuid id PK
         uuid route_id FK
         int order_index
@@ -120,19 +120,20 @@ erDiagram
         string difficulty
         int walk_duration_min
         float walk_length_km
-        string what_to_take
+        string status_badge
         date last_verified_at
     }
     STOP_FLAGS {
         uuid stop_id PK,FK
-        boolean has_food
-        boolean has_toilet
-        boolean has_shop
+        boolean has_tree
+        boolean has_water
+        boolean has_wc
+        boolean can_use_stop
         boolean has_fuel
         boolean pet_friendly
         boolean has_parking
     }
-    ROAD_SEGMENT {
+   ROAD_SEGMENT {
         uuid id PK
         uuid route_id FK
         uuid from_stop_id FK
