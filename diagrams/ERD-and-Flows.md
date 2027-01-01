@@ -89,7 +89,7 @@ flowchart TD
 
 ### Schema Diagram (Mermaid)
 
-mermaid
+```mermaid
 erDiagram
     USER ||--o{ ROUTE_EXPORT : downloads
     ROUTE ||--|{ STOP : contains
@@ -147,7 +147,7 @@ erDiagram
         uuid route_id FK
         timestamp exported_at
     }
-`
+```
 
 ### Entities & Relationships Summary
 
