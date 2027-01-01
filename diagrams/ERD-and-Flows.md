@@ -38,7 +38,7 @@ Pools / Swimlanes:
 
 ### Flowchart (Mermaid)
 
-flowchart TD
+```flowchart TD
     A([Start: Opens website]) --> B[Public route teaser]
     B --> C{Authenticated?}
     C -- No --> D[Sign up / Log in: e-mail + password]
@@ -60,7 +60,7 @@ flowchart TD
     O -- Offline --> Q[Download PDF/GPX guide]
     P --> R([End: Ready for trip])
     Q --> R
----
+```
 
 ## 2. BPMN Diagram 2: "Verify & Update Location" (Internal Process)
 
